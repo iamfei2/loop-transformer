@@ -1,26 +1,31 @@
 # loop-transformer
 
-Loop Transformer project.
-
 ## TTC 推理预算分配
 
-仓库保存了在 Ascend 910C 上运行的 P0 和 P0-B 实验，包括代码、输入清单、原始生成文本、token ID、硬件计时、统计结果与核验脚本。两轮采集都已完成。
+仓库保存了在 Ascend 910C 上运行的 P0、P0-B、P0-C 及 P0-C2 复核实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。全部题目来自 MATH 训练划分。
 
+- [P0-C2 留出复核](runs/p0c2/REPORT.md) · [预定比较](p0c/CONFIRM.md) · [逐题结果](runs/p0c2/scored.json) · [敏感性分析](runs/p0c2/sensitivity.json)
+- [P0-C 截断补救与止损](runs/p0c/REPORT.md) · [预算曲线](runs/p0c/recovery.png) · [三种动作](p0c/PLAN.md) · [候选兜底](p0c/EXTRA.md) · [联合校验清单](runs/p0c/SHA256SUMS)
 - [P0-B 完整报告](runs/p0b/REPORT.md) · [对照图](runs/p0b/comparison.png) · [逐题变化](runs/p0b/paired-changes.json)
 - [实验设计](followup/PLAN.md) · [分配器规则](followup/METHOD.md) · [等输出 token 回放](followup/TOKEN.md)
 - [P0 采样结果](runs/pilot1/pilot_summary.json) · [P0 硬件计时](runs/pilot1/costs.json) · [P0-B 原始分片](runs/p0b)
 - [设备与复核说明](followup/README.md) · [校验清单](runs/p0b/SHA256SUMS) · [进度快照](PROGRESS.md)
 
+**最新结果** · P0-C2 留出 326 道新题，冻结整数判分下，先留短候选再续写比直接续写多答对 7 题，201 → 208。放宽答案格式、重新判定触发后为 214 → 219，双侧精确 p = 0.0625。结论受判分器影响，目前没有墙钟提速证据。[查看逐题复判](runs/p0c2/REPORT.md)
+
 P0-B 的 255 道单整数题中，在 546,119 个输出 token 的上限下，均匀分配答对 175 题，学习型分配和简单补答均答对 182 题，后二者逐题判分一致。这是基于实卡生成的离线回放，尚无在线限时加速结论。
 
 ### 在 CPU 上复核
 
-在仓库根目录，使用独立 Python 3.11 环境。原机核验使用 pyarrow 19.0.1、tokenizers 0.23.3。无需下载模型权重或启动 NPU。
+在仓库根目录，使用独立 Python 3.11 环境。原机核验使用 NumPy 1.26.4、pyarrow 19.0.1、tokenizers 0.23.3。无需下载模型权重或启动 NPU。
 
 ~~~bash
-python -m pip install pyarrow==19.0.1 tokenizers==0.23.3
+python -m pip install numpy==1.26.4 pyarrow==19.0.1 tokenizers==0.23.3
 python -B -m followup.verify
+python -B -m p0c.verify --deep
 ~~~
+
+第二条核验命令会重新拟合旧校准集的价值表，复算所有重排，检查 P0-C 与 P0-C2 的题面、原始 token、采样前缀、额度和配对统计。默认只读，不会运行引擎。
 
 ### 恢复模型
 
@@ -42,7 +47,7 @@ python -B restore_weights.py --check
 
 ## TTC P0 独立预实验（原始记录）
 
-[进度](PROGRESS.md)自动刷新。驱动日志在 runs/driver.log，逐 die 日志在 runs/pilot1/die8.log 到 die15.log。八个独立的单 die vLLM 引擎，每个只看见其物理 die。不要向占用中的设备重复提交。
+[最新进度快照](PROGRESS.md)。原始 P0 驱动日志在 runs/driver.log，逐 die 日志在 runs/pilot1/die8.log 到 die15.log。八个独立的单 die vLLM 引擎，每个只看见其物理 die。不要向占用中的设备重复提交。
 
 这是依照对话摘要实现的预实验。尚无 Windows 版 PROTOCOL_P0.md 和原始判分器。未执行正式七基线的在线预算比较。所有数据均来自 EleutherAI/hendrycks_math 的 train 分片。只保留带可直接解析的整数标准答案、明确难度、无需 Asymptote 图和题面不超过 650 字符的题目。剔除文本重复，按难度 1–5 等量取样。旧项目只提供本地复制的公开模型和训练数据，未修改。预实验不主张和过去项目的样本独立。
 

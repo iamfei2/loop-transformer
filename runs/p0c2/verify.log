@@ -1,0 +1,7 @@
+PASS train gold, eligibility, prompt IDs, generations, fallback costs, paired CI and exact p
+initial {'n': 326, 'correct': 185, 'parsed': 228, 'used': 403048, 'cut': 81, 'strict': 185} eligible 81 supported True
+continue {'n': 81, 'correct': 16, 'parsed': 44, 'used': 98710, 'cut': 34, 'strict': 16} {'w': 0, 'l': 0, 't': 81, 'net_pp': 0.0, 'ci_pp': [0.0, 0.0], 'exact_p': 1}
+candidate {'n': 81, 'correct': 15, 'parsed': 79, 'used': 3203, 'cut': 18, 'strict': 12} {'w': 8, 'l': 9, 't': 64, 'net_pp': -1.2345679012345678, 'ci_pp': [-11.11111111111111, 8.641975308641975], 'exact_p': 1}
+fallback {'n': 81, 'correct': 23, 'parsed': 80, 'used': 100616, 'cut': 8, 'strict': 22} {'w': 7, 'l': 0, 't': 74, 'net_pp': 8.641975308641975, 'ci_pp': [3.7037037037037033, 14.814814814814813], 'exact_p': 0.015625}
+gate {'n': 81, 'correct': 23, 'parsed': 80, 'used': 97031, 'cut': 10, 'strict': 21} {'w': 7, 'l': 0, 't': 74, 'net_pp': 8.641975308641975, 'ci_pp': [3.7037037037037033, 14.814814814814813], 'exact_p': 0.015625}
+reserve {'n': 81, 'correct': 23, 'parsed': 80, 'used': 97979, 'cut': 8, 'strict': 22} {'w': 7, 'l': 0, 't': 74, 'net_pp': 8.641975308641975, 'ci_pp': [3.7037037037037033, 14.814814814814813], 'exact_p': 0.015625}

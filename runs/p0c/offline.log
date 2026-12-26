@@ -1,0 +1,12 @@
+2 margin 182 {'n': 60, 'correct': 19, 'extra': 270810, 'probed': 60} 546119 0 0 175.531 [0, 32, 0] {'n': 32, 'correct': 0, 'extra': 0, 'probed': 0}
+2 stop2 179 {'n': 60, 'correct': 12, 'extra': 104177, 'probed': 60} 546119 7 10 177.438 [22, 2, 8] {'n': 32, 'correct': 7, 'extra': 59947, 'probed': 19}
+2 stop3 183 {'n': 60, 'correct': 17, 'extra': 173954, 'probed': 60} 546119 5 4 177.469 [25, 3, 4] {'n': 32, 'correct': 5, 'extra': 28670, 'probed': 12}
+2 stop4 181 {'n': 60, 'correct': 19, 'extra': 228352, 'probed': 60} 546119 1 2 176.719 [20, 7, 5] {'n': 32, 'correct': 1, 'extra': 11777, 'probed': 4}
+2 one_step 182 {'n': 60, 'correct': 19, 'extra': 269873, 'probed': 60} 546119 0 0 175.469 [4, 21, 7] {'n': 32, 'correct': 0, 'extra': 0, 'probed': 0}
+2 bellman 183 {'n': 60, 'correct': 19, 'extra': 232042, 'probed': 60} 546119 2 1 176.438 [18, 7, 7] {'n': 32, 'correct': 2, 'extra': 15560, 'probed': 6}
+4 margin 189 {'n': 60, 'correct': 18, 'extra': 514302, 'probed': 60} 1094311 0 0 190.656 [0, 32, 0] {'n': 32, 'correct': 10, 'extra': 134801, 'probed': 32}
+4 stop2 184 {'n': 60, 'correct': 12, 'extra': 258033, 'probed': 60} 1094311 3 8 188.156 [4, 2, 26] {'n': 32, 'correct': 11, 'extra': 233520, 'probed': 32}
+4 stop3 190 {'n': 60, 'correct': 18, 'extra': 350851, 'probed': 60} 1094311 4 3 190.844 [13, 8, 11] {'n': 32, 'correct': 11, 'extra': 224976, 'probed': 32}
+4 stop4 191 {'n': 60, 'correct': 20, 'extra': 426250, 'probed': 60} 1094311 3 1 191.531 [17, 3, 12] {'n': 32, 'correct': 10, 'extra': 200725, 'probed': 32}
+4 one_step 189 {'n': 60, 'correct': 20, 'extra': 453130, 'probed': 60} 1094311 3 3 189 [4, 2, 26] {'n': 32, 'correct': 8, 'extra': 111663, 'probed': 32}
+4 bellman 191 {'n': 60, 'correct': 20, 'extra': 486859, 'probed': 60} 1094311 4 2 190.812 [10, 9, 13] {'n': 32, 'correct': 9, 'extra': 147035, 'probed': 32}

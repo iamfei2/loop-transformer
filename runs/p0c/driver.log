@@ -1,0 +1,29 @@
+p0c/PLAN.md: OK
+p0c/core.py: OK
+p0c/run.py: OK
+p0c/check.py: OK
+p0c/start.sh: OK
+inputs/model.sha256: OK
+guard.py: OK
+engine.py: OK
+prepare.py: OK
+env.sh: OK
+runs/p0c/fresh.json: OK
+runs/p0c/dev.json: OK
+runs/p0c/labels.json: OK
+runs/p0c/eligible.json: OK
+runs/p0b/SHA256SUMS: OK
+runs/p0b/calib.json: OK
+runs/p0b/hard.json: OK
+PASS input partitions, exact token paths and prompt charges
+2026-12-26T12:34:25 8 4 0 OK ('0', '3134')
+2026-12-26T12:34:25 9 4 1 OK ('0', '2884')
+2026-12-26T12:34:25 10 5 0 OK ('0', '3118')
+2026-12-26T12:34:25 11 5 1 OK ('0', '2895')
+2026-12-26T12:34:25 12 6 0 OK ('0', '3131')
+2026-12-26T12:34:25 13 6 1 OK ('0', '2881')
+2026-12-26T12:34:25 14 7 0 OK ('0', '3117')
+2026-12-26T12:34:25 15 7 1 OK ('0', '2893')
+Sat Dec 26 12:34:25 UTC 2026
+workers: 725508 725512 725517 725522 725529 725535 725544 725551
+exit=0

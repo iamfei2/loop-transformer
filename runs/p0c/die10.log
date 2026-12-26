@@ -1,0 +1,81 @@
+2026-12-26T12:34:25 loading {}
+INFO 12-26 12:34:35 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-26 12:34:35 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-26 12:34:35 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-26 12:34:35 [__init__.py:239] Platform plugin ascend is activated
+init 10 Ascend910_9362 1798288478.8189402
+2026-12-26 12:34:38,844 - 725547 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.18.0: default 1
+ERROR 12-26 12:34:38 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+ERROR 12-26 12:34:39 [gpt_oss_triton_kernels_moe.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+INFO 12-26 12:34:39 [__init__.py:110] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-26 12:34:39 [__init__.py:110] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-26 12:34:39 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'seed': 812, 'max_model_len': 9216, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.78, 'max_num_batched_tokens': 4096, 'max_num_seqs': 144, 'disable_log_stats': True, 'enforce_eager': True, 'model': '/root/projects/p0_ttc/inputs/Qwen3-8B'}
+WARNING 12-26 12:34:39 [arg_utils.py:1352] The global random seed is set to 812. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-26 12:34:39 [model.py:533] Resolved architecture: Qwen3ForCausalLM
+INFO 12-26 12:34:39 [model.py:1582] Using max model len 9216
+INFO 12-26 12:34:39 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=4096.
+INFO 12-26 12:34:39 [vllm.py:754] Asynchronous scheduling is enabled.
+WARNING 12-26 12:34:39 [vllm.py:788] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-26 12:34:39 [vllm.py:799] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-26 12:34:39 [vllm.py:964] Cudagraph is disabled under eager mode
+WARNING 12-26 12:34:39 [platform.py:783] Parameter '--disable-cascade-attn' is a GPU-specific feature. Resetting to False for Ascend.
+WARNING 12-26 12:34:39 [platform.py:872] Ignored parameter 'disable_flashinfer_prefill'. This is a GPU-specific feature not supported on Ascend. Resetting to False.
+INFO 12-26 12:34:39 [ascend_config.py:426] Dynamic EPLB is False
+INFO 12-26 12:34:39 [ascend_config.py:427] The number of redundant experts is 0
+INFO 12-26 12:34:39 [platform.py:313] Compilation disabled, using eager mode by default
+INFO 12-26 12:34:39 [utils.py:1188] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+INFO 12-26 12:34:39 [platform.py:536] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-26 12:34:39 [compilation.py:289] Enabled custom fusions: norm_quant, act_quant
+INFO 12-26 12:34:40 [core.py:103] Initializing a V1 LLM engine (v0.18.0) with config: model='/root/projects/p0_ttc/inputs/Qwen3-8B', speculative_config=None, tokenizer='/root/projects/p0_ttc/inputs/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=812, served_model_name=/root/projects/p0_ttc/inputs/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+[transformers] `Qwen2VLImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `Qwen2VLImageProcessor` instead.
+INFO 12-26 12:34:43 [parallel_state.py:1395] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://[host]:43581 backend=hccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-26 12:34:43 [parallel_state.py:1717] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-26 12:34:46 [cpu_binding.py:329] [cpu_bind_mode] mode=global_slice rank=0 visible_npus=[10]
+INFO 12-26 12:34:46 [cpu_binding.py:376] The CPU allocation plan is as follows:
+INFO 12-26 12:34:46 [cpu_binding.py:381] NPU10: main=[402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437]  acl=[438]  release=[[439]]
+INFO 12-26 12:34:47 [cpu_binding.py:392] The 'migratepages' command is not available, skipping memory binding.
+INFO 12-26 12:34:47 [model_runner_v1.py:2565] Starting to load model /root/projects/p0_ttc/inputs/Qwen3-8B...
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:02,  1.97it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:01<00:02,  1.39it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:02<00:01,  1.28it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:03<00:00,  1.25it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:03<00:00,  1.59it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:03<00:00,  1.48it/s]
+
+INFO 12-26 12:34:52 [default_loader.py:384] Loading weights took 3.45 seconds
+INFO 12-26 12:34:54 [model_runner_v1.py:2592] Loading model weights took 15.2859 GB
+INFO 12-26 12:34:57 [worker.py:357] Available KV cache memory: 32.02 GiB
+INFO 12-26 12:34:57 [kv_cache_utils.py:1316] GPU KV cache size: 233,088 tokens
+INFO 12-26 12:34:57 [kv_cache_utils.py:1321] Maximum concurrency for 9,216 tokens per request: 25.29x
+INFO 12-26 12:34:59 [core.py:281] init engine (profile, create kv cache, warmup model) took 5.02 seconds
+INFO 12-26 12:34:59 [llm.py:391] Supported tasks: ('generate',)
+2026-12-26T12:35:00 smoke {}
+INFO 12-26 12:35:00 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:35:02 warmup {}
+INFO 12-26 12:35:02 [block_pool.py:472] Successfully reset prefix cache
+WARNING 12-26 12:35:02 [input_processor.py:227] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+2026-12-26T12:35:04 timing {'index': 1}
+INFO 12-26 12:35:04 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:35:28 timing {'index': 2}
+INFO 12-26 12:35:28 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:35:52 timing {'index': 3}
+INFO 12-26 12:35:52 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:36:16 initial {'n': 48}
+INFO 12-26 12:36:16 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:37:54 early {'n': 10}
+INFO 12-26 12:37:54 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:38:06 restart {'n': 18}
+INFO 12-26 12:38:06 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:39:41 continue {'n': 18}
+INFO 12-26 12:39:41 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:41:18 finish {'n': 18}
+INFO 12-26 12:41:18 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T12:42:48 COMPLETE {'eligible': 18, 'early': 10}

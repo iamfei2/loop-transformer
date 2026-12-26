@@ -1,0 +1,5 @@
+PASS raw train questions and independent gold extraction
+raw output audit {'initial': 384, 'early': 90, 'continue': 160, 'restart': 160, 'finish': 160} UTF-8 tail exceptions 0
+PASS hybrid, strict grading and paired bootstrap
+PASS eligibility, scoring, paired transitions, exact p and token caps
+PASS margin baseline, stops, votes and budgets

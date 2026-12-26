@@ -1,0 +1,22 @@
+p0c/confirm.py: OK
+p0c/replicate.sh: OK
+p0c/observe.py: OK
+p0c/CONFIRM.md: OK
+p0c/results.py: OK
+p0c/core.py: OK
+p0c/run.py: OK
+p0c/EXTRA.md: OK
+engine.py: OK
+guard.py: OK
+env.sh: OK
+prepare.py: OK
+followup/replay.py: OK
+runs/p0c/summary.json: OK
+runs/p0c/frozen.sha256: OK
+runs/p0c2/fresh.json: OK
+runs/p0c2/labels.json: OK
+2026-12-26T12:49:24 9 4 1 OK ('0', '2884')
+Sat Dec 26 12:49:24 UTC 2026
+worker=748307
+Sat Dec 26 12:53:20 UTC 2026
+exit=0

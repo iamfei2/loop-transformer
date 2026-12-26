@@ -1,0 +1,30 @@
+p0c/confirm.py: OK
+p0c/replicate.sh: OK
+p0c/observe.py: OK
+p0c/CONFIRM.md: OK
+p0c/results.py: OK
+p0c/core.py: OK
+p0c/run.py: OK
+p0c/EXTRA.md: OK
+engine.py: OK
+guard.py: OK
+env.sh: OK
+prepare.py: OK
+followup/replay.py: OK
+runs/p0c/summary.json: OK
+runs/p0c/frozen.sha256: OK
+runs/p0c2/fresh.json: OK
+runs/p0c2/labels.json: OK
+fresh 326 b459e539e6dbc7e40e06baf37b181f7a60d0eae417817dd0500d31a92e5ad034
+labels 326 76725237168054eef2034e7db113d5a514744d1becc577cba76654448a5acf41
+2026-12-26T12:45:09 8 4 0 OK ('0', '3135')
+2026-12-26T12:45:09 9 4 1 OK ('0', '2884')
+2026-12-26T12:45:09 10 5 0 OK ('0', '3117')
+2026-12-26T12:45:09 11 5 1 OK ('0', '2895')
+2026-12-26T12:45:09 12 6 0 OK ('0', '3131')
+2026-12-26T12:45:09 13 6 1 OK ('0', '2881')
+2026-12-26T12:45:09 14 7 0 OK ('0', '3119')
+2026-12-26T12:45:09 15 7 1 OK ('0', '2893')
+Sat Dec 26 12:45:09 UTC 2026
+workers: 741813 741817 741822 741827 741831 741839 741847 741855
+exit=1
