@@ -2,8 +2,9 @@
 
 ## TTC 推理预算分配
 
-仓库保存了在 Ascend 910C 上运行的 P0 至 P0-E 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D、P0-D2 与 P0-E 使用 NuminaMath 1.5 训练划分。
+仓库保存了在 Ascend 910C 上运行的 P0 至 P0-F 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D 至 P0-F 使用 NuminaMath 1.5 训练划分。
 
+- [P0-F 未知截止与在线刷新](p0f/PLAN.md) · [进度与复核方法](p0f/README.md) · [题单及阶段归档](runs/p0f/)
 - [P0-E 多期限与队列补位](runs/p0e/REPORT.md) · [冻结设计](p0e/PLAN.md) · [实测曲线](runs/p0e/deadlines.png) · [逐题结果](runs/p0e/scored.json) · [验证方法](p0e/README.md)
 - [P0-D2 独立复核](runs/p0d2/REPORT.md) · [冻结协议](p0d/CLEAN.md) · [实卡结果图](runs/p0d2/replication.png) · [配对统计](runs/p0d2/summary.json) · [多问敏感性](runs/p0d2/multipart.json)
 - [P0-D 限时补救](runs/p0d/REPORT.md) · [四种动作与冷热缓存](p0d/PLAN.md) · [核验说明](p0d/README.md) · [联合校验清单](runs/p0d/SHA256SUMS)
@@ -14,7 +15,7 @@
 - [P0 采样结果](runs/pilot1/pilot_summary.json) · [P0 硬件计时](runs/pilot1/costs.json) · [P0-B 原始分片](runs/p0b)
 - [设备与复核说明](followup/README.md) · [校验清单](runs/p0b/SHA256SUMS) · [进度快照](PROGRESS.md)
 
-**最新结果** · [P0-E](runs/p0e/REPORT.md) 在 1,536 道新题中有 387 题触发限时补救。64 秒下，24 个续写名额时入队筛重复比 FIFO 少答对 5 题，10 胜 15 负，p = 0.424。全并发续写并预留 3.5 秒收尾在 16、32、64 秒下分别答对 71、85、96 题，直接续写为 25、46、58 题。时间窗口从热缓存开始，单模型单次运行。
+**P0-E 结果** · [P0-E](runs/p0e/REPORT.md) 在 1,536 道新题中有 387 题触发限时补救。64 秒下，24 个续写名额时入队筛重复比 FIFO 少答对 5 题，10 胜 15 负，p = 0.424。全并发续写并预留 3.5 秒收尾在 16、32、64 秒下分别答对 71、85、96 题，直接续写为 25、46、58 题。时间窗口从热缓存开始，单模型单次运行。
 
 在 [P0-D2](runs/p0d2/REPORT.md) 的 768 道新题中，201 题在首轮触顶且没有可解析的整数。热缓存下每批追加 64 秒，直接续写答对 29 道，预留 6 秒回断点收尾答对 45 道，全体从 325 增至 341 题，配对 17 胜 1 负。末尾收尾答对 48 道，与回断点差异不显著。独胜来自补出缺失的终答。首轮和预热单独计时。开发批次 P0-D 存在题面附带答案，单列为探索结果。
 
