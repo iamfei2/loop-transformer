@@ -2,8 +2,10 @@
 
 ## TTC 推理预算分配
 
-仓库保存了在 Ascend 910C 上运行的 P0、P0-B、P0-C 及 P0-C2 复核实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。全部题目来自 MATH 训练划分。
+仓库保存了在 Ascend 910C 上运行的 P0 至 P0-D2 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D 与 P0-D2 使用 NuminaMath 1.5 训练划分。
 
+- [P0-D2 独立复核](runs/p0d2/REPORT.md) · [冻结协议](p0d/CLEAN.md) · [实卡结果图](runs/p0d2/replication.png) · [配对统计](runs/p0d2/summary.json) · [多问敏感性](runs/p0d2/multipart.json)
+- [P0-D 限时补救](runs/p0d/REPORT.md) · [四种动作与冷热缓存](p0d/PLAN.md) · [核验说明](p0d/README.md) · [联合校验清单](runs/p0d/SHA256SUMS)
 - [P0-C2 留出复核](runs/p0c2/REPORT.md) · [预定比较](p0c/CONFIRM.md) · [逐题结果](runs/p0c2/scored.json) · [敏感性分析](runs/p0c2/sensitivity.json)
 - [P0-C 截断补救与止损](runs/p0c/REPORT.md) · [预算曲线](runs/p0c/recovery.png) · [三种动作](p0c/PLAN.md) · [候选兜底](p0c/EXTRA.md) · [联合校验清单](runs/p0c/SHA256SUMS)
 - [P0-B 完整报告](runs/p0b/REPORT.md) · [对照图](runs/p0b/comparison.png) · [逐题变化](runs/p0b/paired-changes.json)
@@ -11,7 +13,9 @@
 - [P0 采样结果](runs/pilot1/pilot_summary.json) · [P0 硬件计时](runs/pilot1/costs.json) · [P0-B 原始分片](runs/p0b)
 - [设备与复核说明](followup/README.md) · [校验清单](runs/p0b/SHA256SUMS) · [进度快照](PROGRESS.md)
 
-**最新结果** · P0-C2 留出 326 道新题，冻结整数判分下，先留短候选再续写比直接续写多答对 7 题，201 → 208。放宽答案格式、重新判定触发后为 214 → 219，双侧精确 p = 0.0625。结论受判分器影响，目前没有墙钟提速证据。[查看逐题复判](runs/p0c2/REPORT.md)
+**最新结果** · 在 [P0-D2](runs/p0d2/REPORT.md) 的 768 道新题中，201 题在首轮触顶且没有可解析的整数。热缓存下每批追加 64 秒，直接续写答对 29 道，预留 6 秒回断点收尾答对 45 道，全体从 325 增至 341 题，配对 17 胜 1 负。末尾收尾答对 48 道，与回断点差异不显著。独胜来自补出缺失的终答。首轮和预热单独计时。开发批次 P0-D 存在题面附带答案，单列为探索结果。
+
+P0-C2 留出 326 道新题，冻结整数判分下，先留短候选再续写比直接续写多答对 7 题，201 → 208。放宽答案格式、重新判定触发后为 214 → 219，双侧精确 p = 0.0625。结论受判分器影响，目前没有墙钟提速证据。[查看逐题复判](runs/p0c2/REPORT.md)
 
 P0-B 的 255 道单整数题中，在 546,119 个输出 token 的上限下，均匀分配答对 175 题，学习型分配和简单补答均答对 182 题，后二者逐题判分一致。这是基于实卡生成的离线回放，尚无在线限时加速结论。
 
@@ -23,9 +27,12 @@ P0-B 的 255 道单整数题中，在 546,119 个输出 token 的上限下，均
 python -m pip install numpy==1.26.4 pyarrow==19.0.1 tokenizers==0.23.3
 python -B -m followup.verify
 python -B -m p0c.verify --deep
+python -B -m p0d.verify
+python -B -m p0d.check_clean
+python -B -m unittest p0d.test_audit
 ~~~
 
-第二条核验命令会重新拟合旧校准集的价值表，复算所有重排，检查 P0-C 与 P0-C2 的题面、原始 token、采样前缀、额度和配对统计。默认只读，不会运行引擎。
+第二条核验命令会重新拟合旧校准集的价值表，复算所有重排，检查 P0-C 与 P0-C2 的题面、原始 token、采样前缀、额度和配对统计。P0-D 与 P0-D2 核验从原始请求重建限时判分，验证缓存、取消、前缀、费用及配对统计。最后一条对内存副本做异常检测。默认只读，不会运行引擎。
 
 ### 恢复模型
 
@@ -39,6 +46,8 @@ python -B restore_weights.py --check
 原机环境为 CANN 9.0.0、torch 2.9.0、torch-npu 2.9.0.post2、vLLM 与 vLLM-Ascend 0.18.0、Transformers 5.20.2。归档启动器含原机路径及设备检查，直接运行会读写原机实验目录。复核结果只需使用上方只读命令。临时运行缓存、进程号、锁文件和认证材料不随仓库发布。
 
 ### 第三方资料
+
+- [AI-MO/NuminaMath-1.5](https://huggingface.co/datasets/AI-MO/NuminaMath-1.5/tree/1b05109f9e5c1ad06c0663519502416c30b300f8) 标注为 Apache 2.0，详见[来源和筛选复核](p0d/README.md)。
 
 - [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) 的配置及分词器遵循 [Apache 2.0](licenses/Qwen3-8B.txt)。
 - [MATH](https://github.com/hendrycks/math) 使用 [EleutherAI 的训练划分](https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3)，附 [MIT 许可](licenses/MATH.txt)及[来源和哈希](inputs/math/manifest.json)。

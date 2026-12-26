@@ -1,0 +1,33 @@
+p0d/PLAN.md: OK
+p0d/__init__.py: OK
+p0d/common.py: OK
+p0d/worker.py: OK
+p0d/source.py: OK
+p0d/watch.py: OK
+p0d/prepare.py: OK
+p0d/preflight.sh: OK
+p0d/start.sh: OK
+runs/p0d/manifest.json: OK
+runs/p0d/questions.json: OK
+runs/p0d/answers.json: OK
+p0c/format_check.py: OK
+p0c/core.py: OK
+followup/verify.py: OK
+inputs/model.sha256: OK
+engine.py: OK
+guard.py: OK
+env.sh: OK
+runs/p0c/SHA256SUMS: OK
+PASS balanced orders, integer extraction and fallback logic
+2026-12-26T14:02:51 8 4 0 OK ('0', '3134')
+2026-12-26T14:02:51 9 4 1 OK ('0', '2884')
+2026-12-26T14:02:51 10 5 0 OK ('0', '3118')
+2026-12-26T14:02:51 11 5 1 OK ('0', '2895')
+2026-12-26T14:02:51 12 6 0 OK ('0', '3132')
+2026-12-26T14:02:51 13 6 1 OK ('0', '2881')
+2026-12-26T14:02:51 14 7 0 OK ('0', '3118')
+2026-12-26T14:02:51 15 7 1 OK ('0', '2893')
+Sat Dec 26 14:02:51 UTC 2026
+workers: 836102 836106 836111 836117 836122 836129 836136 836144
+Sat Dec 26 14:14:34 UTC 2026
+exit=0

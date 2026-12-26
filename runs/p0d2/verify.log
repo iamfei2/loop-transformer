@@ -1,0 +1,10 @@
+PASS 768 additional questions, IDs, near-duplicates, literal target and marker exclusions
+PASS P0-D2 natural and short requests, cancellation, clocks, eligibility and prompts {'initial': 768, 'trigger': 201, 'cells': 24, 'requests': 869}
+PASS published integer outcomes, incurred costs, paired counts, exact p and primary interval
+PASS outcomes, timing and hardware summaries
+initial {'n': 768, 'correct': 296, 'parsed': 518, 'strict': 296, 'literal': 294, 'used': 1035399, 'cut': 210} trigger 201
+primary {'n': 201, 'wins': 17, 'ties': 183, 'losses': 1, 'net': 16, 'delta_pp': 7.960199004975125, 'ci_pp': [3.9800995024875623, 11.940298507462686], 'p': 0.00014495849609375, 'die': [3, 1, 4, 2, 2, 0, 3, 1], 'signflip': 0.015625, 'matched_prefix': 201, 'matched_wins': 17, 'matched_losses': 1}
+hot-direct {'n': 201, 'correct': 29, 'parsed': 72, 'strict': 29, 'literal': 29} 155728 0
+hot-rewind {'n': 201, 'correct': 45, 'parsed': 193, 'strict': 42, 'literal': 45} 149843 0
+hot-tail {'n': 201, 'correct': 48, 'parsed': 185, 'strict': 42, 'literal': 48} 151363 0
+PASS P0-D retrospective and P0-D2 magnitude and multi-part sensitivities

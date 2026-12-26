@@ -1,0 +1,15 @@
+PASS 768 train rows, source balance, canonical and near-duplicate exclusion
+PASS independent raw grading, admission, prefix hashes, token charges, time and cancellation {'initial': 768, 'trigger': 239, 'cells': 64, 'requests': 3034}
+PASS published integer outcomes, incurred costs, paired counts, exact p and primary interval
+PASS outcomes, timing and hardware summaries
+initial {'n': 768, 'correct': 313, 'parsed': 471, 'strict': 309, 'literal': 311, 'used': 1082152, 'cut': 246} trigger 239
+primary {'n': 239, 'wins': 30, 'ties': 209, 'losses': 0, 'net': 30, 'delta_pp': 12.552301255230125, 'ci_pp': [8.368200836820083, 16.736401673640167], 'p': 1.862645149230957e-09, 'die': [6, 4, 4, 2, 4, 2, 5, 3], 'signflip': 0.0078125, 'matched_prefix': 239, 'matched_wins': 30, 'matched_losses': 0}
+hot-direct {'n': 239, 'correct': 34, 'parsed': 87, 'strict': 33, 'literal': 33} 186923 0
+cold-tail {'n': 239, 'correct': 64, 'parsed': 225, 'strict': 54, 'literal': 63} 170468 0
+hot-early {'n': 239, 'correct': 64, 'parsed': 228, 'strict': 56, 'literal': 63} 191206 0
+cold-rewind {'n': 239, 'correct': 63, 'parsed': 227, 'strict': 56, 'literal': 62} 170987 0
+hot-tail {'n': 239, 'correct': 63, 'parsed': 228, 'strict': 52, 'literal': 62} 180710 0
+cold-direct {'n': 239, 'correct': 32, 'parsed': 81, 'strict': 30, 'literal': 31} 176770 0
+hot-rewind {'n': 239, 'correct': 64, 'parsed': 228, 'strict': 56, 'literal': 63} 180639 0
+cold-early {'n': 239, 'correct': 65, 'parsed': 227, 'strict': 58, 'literal': 64} 178193 0
+PASS candidate-only outcomes and discordant-question provenance

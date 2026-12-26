@@ -1,0 +1,29 @@
+p0d/CLEAN.md: OK
+p0d/clean.py: OK
+p0d/worker2.py: OK
+p0d/watch2.py: OK
+p0d/start2.sh: OK
+p0d/worker.py: OK
+p0d/common.py: OK
+p0d/prepare.py: OK
+runs/p0d/frozen.sha256: OK
+runs/p0d/summary.json: OK
+runs/p0d2/questions.json: OK
+runs/p0d2/answers.json: OK
+runs/p0d2/manifest.json: OK
+engine.py: OK
+guard.py: OK
+env.sh: OK
+PASS balanced orders, integer extraction and fallback logic
+2026-12-26T14:17:17 8 4 0 OK ('0', '3133')
+2026-12-26T14:17:17 9 4 1 OK ('0', '2884')
+2026-12-26T14:17:17 10 5 0 OK ('0', '3117')
+2026-12-26T14:17:17 11 5 1 OK ('0', '2895')
+2026-12-26T14:17:17 12 6 0 OK ('0', '3132')
+2026-12-26T14:17:17 13 6 1 OK ('0', '2881')
+2026-12-26T14:17:17 14 7 0 OK ('0', '3118')
+2026-12-26T14:17:17 15 7 1 OK ('0', '2893')
+Sat Dec 26 14:17:17 UTC 2026
+workers: 855251 855255 855260 855265 855272 855277 855285 855293
+Sat Dec 26 14:23:43 UTC 2026
+exit=0
