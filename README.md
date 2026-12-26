@@ -1,3 +1,53 @@
 # loop-transformer
 
 Loop Transformer project.
+
+## TTC 推理预算分配
+
+仓库保存了在 Ascend 910C 上运行的 P0 和 P0-B 实验，包括代码、输入清单、原始生成文本、token ID、硬件计时、统计结果与核验脚本。两轮采集都已完成。
+
+- [P0-B 完整报告](runs/p0b/REPORT.md) · [对照图](runs/p0b/comparison.png) · [逐题变化](runs/p0b/paired-changes.json)
+- [实验设计](followup/PLAN.md) · [分配器规则](followup/METHOD.md) · [等输出 token 回放](followup/TOKEN.md)
+- [P0 采样结果](runs/pilot1/pilot_summary.json) · [P0 硬件计时](runs/pilot1/costs.json) · [P0-B 原始分片](runs/p0b)
+- [设备与复核说明](followup/README.md) · [校验清单](runs/p0b/SHA256SUMS) · [进度快照](PROGRESS.md)
+
+P0-B 的 255 道单整数题中，在 546,119 个输出 token 的上限下，均匀分配答对 175 题，学习型分配和简单补答均答对 182 题，后二者逐题判分一致。这是基于实卡生成的离线回放，尚无在线限时加速结论。
+
+### 在 CPU 上复核
+
+在仓库根目录，使用独立 Python 3.11 环境。原机核验使用 pyarrow 19.0.1、tokenizers 0.23.3。无需下载模型权重或启动 NPU。
+
+~~~bash
+python -m pip install pyarrow==19.0.1 tokenizers==0.23.3
+python -B -m followup.verify
+~~~
+
+### 恢复模型
+
+仓库已包含模型配置、分词器、权重索引及 [SHA-256 清单](inputs/model.sha256)。五个原始 BF16 分片共约 16.38 GB，均超过 GitHub 普通 Git 的单文件限制。需要推理时，以下命令从 [Qwen 官方固定版本](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) 取回缺失分片，并核验全部 13 个文件。已有文件若校验不符将原样保留。
+
+~~~bash
+python -B restore_weights.py
+python -B restore_weights.py --check
+~~~
+
+原机环境为 CANN 9.0.0、torch 2.9.0、torch-npu 2.9.0.post2、vLLM 与 vLLM-Ascend 0.18.0、Transformers 5.20.2。归档启动器含原机路径及设备检查，直接运行会读写原机实验目录。复核结果只需使用上方只读命令。临时运行缓存、进程号、锁文件和认证材料不随仓库发布。
+
+### 第三方资料
+
+- [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) 的配置及分词器遵循 [Apache 2.0](licenses/Qwen3-8B.txt)。
+- [MATH](https://github.com/hendrycks/math) 使用 [EleutherAI 的训练划分](https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3)，附 [MIT 许可](licenses/MATH.txt)及[来源和哈希](inputs/math/manifest.json)。
+
+---
+
+## TTC P0 独立预实验（原始记录）
+
+[进度](PROGRESS.md)自动刷新。驱动日志在 runs/driver.log，逐 die 日志在 runs/pilot1/die8.log 到 die15.log。八个独立的单 die vLLM 引擎，每个只看见其物理 die。不要向占用中的设备重复提交。
+
+这是依照对话摘要实现的预实验。尚无 Windows 版 PROTOCOL_P0.md 和原始判分器。未执行正式七基线的在线预算比较。所有数据均来自 EleutherAI/hendrycks_math 的 train 分片。只保留带可直接解析的整数标准答案、明确难度、无需 Asymptote 图和题面不超过 650 字符的题目。剔除文本重复，按难度 1–5 等量取样。旧项目只提供本地复制的公开模型和训练数据，未修改。预实验不主张和过去项目的样本独立。
+
+- 模型为 Qwen3-8B BF16，vLLM Ascend 0.18，eager 模式，在本地引擎逐步注入请求，不含 HTTP 开销。
+- E1 共 40 题，每个 die 另做一道已知答案的启动测试。主模式关闭 thinking，2048 token。8 道子集另测开启 thinking、8192 token。评测只取最后一个 boxed 内的直接整数，保留所有文本及 token 供复核。格式不符合记为未解析。
+- E2 每 die 跑 45 个条件。每次清空前缀缓存。背景并发为 8、16、32、64、128，生成 64 token。在所有背景请求至少生成 8 token 后，注入 0、1、2、4、8 条新序列，锁定生成 32 token。输入由校准题 prompt 拼接裁到 256 token，不包含答案。共享模式复用一个在途请求的 prompt 并提交 n=k，独立模式使用 k 个不同 prompt。两种模式同时改变缓存可用性及分组方式，差异不能单独归因于某一种优化。记录注入时实际进度、首 token、新请求完成时间和原批次完成时间。按同一 die 和背景并发与 k=0 配对，报告有正有负的实测增量。无真实服务 SLO 结论。
+- E3 校准和预实验集各 200 题，每题 32 次采样。n=32，关闭 thinking，温度 0.7、top_p 0.8、top_k 20。分批保存原始生成。只能离线估计按采样次数的优化空间。在线预算比较需要独立计时。
+- 此批代码与输入摘要见 runs/pilot1.sha256。分片原子落盘。若需重启，先核对哈希、进程与八卡分配，再执行 bash start.sh。监控器独立运行，可通过 python3 -B monitor.py 启动。单进程限时 4 小时，超时保留完成的分片。

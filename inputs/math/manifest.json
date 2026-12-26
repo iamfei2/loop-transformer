@@ -1,0 +1,86 @@
+{
+  "repo": "EleutherAI/hendrycks_math",
+  "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+  "license": "mit",
+  "split": "train",
+  "files": {
+    "algebra": {
+      "sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 5": 436,
+        "Level 3": 392,
+        "Level 4": 398,
+        "Level 1": 178,
+        "Level 2": 340
+      }
+    },
+    "counting_and_probability": {
+      "sha256": "d37ae017930df41678edee50dcde18c17fb06afaff9eb505c1b95f1002bfcb31",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 1": 50,
+        "Level 5": 276,
+        "Level 3": 160,
+        "Level 4": 166,
+        "Level 2": 119
+      }
+    },
+    "geometry": {
+      "sha256": "9dbf5e5b55499e696e0ba72da9d85d4f0be3acbf7eaa6cb014b0fc78bb63784f",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/geometry/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 5": 421,
+        "Level 4": 177,
+        "Level 3": 129,
+        "Level 2": 100,
+        "Level 1": 41,
+        "Level ?": 2
+      }
+    },
+    "intermediate_algebra": {
+      "sha256": "0c87f3798ebdfb915b1f9b6fc13c1a8d064c3cb91631ccbe85b83ed5d71150f6",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 5": 429,
+        "Level 4": 340,
+        "Level 2": 167,
+        "Level 3": 301,
+        "Level 1": 58
+      }
+    },
+    "number_theory": {
+      "sha256": "81c08649149b39811f2d1d7ddf5dfccf6c4c8044a2e169cfb24db09160c941f4",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 4": 187,
+        "Level 5": 313,
+        "Level 2": 131,
+        "Level 3": 191,
+        "Level 1": 47
+      }
+    },
+    "prealgebra": {
+      "sha256": "765b526fb5c0b8385cb7be2c16bf4f6f28cf71f2bc15c826abfbb5fa7f8616cc",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 4": 247,
+        "Level 1": 126,
+        "Level 3": 251,
+        "Level 5": 252,
+        "Level 2": 329
+      }
+    },
+    "precalculus": {
+      "sha256": "28bb1ff95525c8d32521509bef91de76339659f5467a381e6e8deea204538f0e",
+      "url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train-00000-of-00001.parquet",
+      "levels": {
+        "Level 5": 177,
+        "Level 4": 175,
+        "Level 3": 168,
+        "Level 2": 162,
+        "Level 1": 64
+      }
+    }
+  }
+}

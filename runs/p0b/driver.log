@@ -1,0 +1,25 @@
+followup/__init__.py: OK
+followup/design.py: OK
+followup/run.py: OK
+followup/PLAN.md: OK
+followup/start.sh: OK
+engine.py: OK
+env.sh: OK
+guard.py: OK
+prepare.py: OK
+inputs/model.sha256: OK
+runs/p0b/hard.json: OK
+runs/p0b/calib.json: OK
+runs/p0b/answers.json: OK
+runs/p0b/schedule.json: OK
+2026-12-26T08:49:12 8 4 0 OK ('0', '3134')
+2026-12-26T08:49:12 9 4 1 OK ('0', '2884')
+2026-12-26T08:49:12 10 5 0 OK ('0', '3118')
+2026-12-26T08:49:12 11 5 1 OK ('0', '2895')
+2026-12-26T08:49:12 12 6 0 OK ('0', '3131')
+2026-12-26T08:49:12 13 6 1 OK ('0', '2881')
+2026-12-26T08:49:12 14 7 0 OK ('0', '3118')
+2026-12-26T08:49:12 15 7 1 OK ('0', '2893')
+Sat Dec 26 08:49:12 UTC 2026
+workers: 422202 422206 422211 422217 422223 422230 422236 422243
+exit=0

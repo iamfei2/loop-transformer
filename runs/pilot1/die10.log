@@ -1,0 +1,211 @@
+2026-12-26T07:32:02 loading {}
+INFO 12-26 07:32:11 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-26 07:32:11 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-26 07:32:11 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-26 07:32:11 [__init__.py:239] Platform plugin ascend is activated
+init 10 Ascend910_9362 1798270334.932935
+2026-12-26 07:32:14,958 - 359927 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.18.0: default 1
+ERROR 12-26 07:32:15 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+ERROR 12-26 07:32:15 [gpt_oss_triton_kernels_moe.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+INFO 12-26 07:32:15 [__init__.py:110] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-26 07:32:15 [__init__.py:110] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-26 07:32:15 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'seed': 812, 'max_model_len': 9216, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.78, 'max_num_batched_tokens': 4096, 'max_num_seqs': 144, 'disable_log_stats': True, 'enforce_eager': True, 'model': '/root/projects/p0_ttc/inputs/Qwen3-8B'}
+WARNING 12-26 07:32:15 [arg_utils.py:1352] The global random seed is set to 812. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-26 07:32:27 [model.py:533] Resolved architecture: Qwen3ForCausalLM
+INFO 12-26 07:32:27 [model.py:1582] Using max model len 9216
+INFO 12-26 07:32:28 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=4096.
+INFO 12-26 07:32:28 [vllm.py:754] Asynchronous scheduling is enabled.
+WARNING 12-26 07:32:28 [vllm.py:788] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-26 07:32:28 [vllm.py:799] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-26 07:32:28 [vllm.py:964] Cudagraph is disabled under eager mode
+WARNING 12-26 07:32:28 [platform.py:783] Parameter '--disable-cascade-attn' is a GPU-specific feature. Resetting to False for Ascend.
+WARNING 12-26 07:32:28 [platform.py:872] Ignored parameter 'disable_flashinfer_prefill'. This is a GPU-specific feature not supported on Ascend. Resetting to False.
+INFO 12-26 07:32:28 [ascend_config.py:426] Dynamic EPLB is False
+INFO 12-26 07:32:28 [ascend_config.py:427] The number of redundant experts is 0
+INFO 12-26 07:32:28 [platform.py:313] Compilation disabled, using eager mode by default
+INFO 12-26 07:32:28 [utils.py:1188] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+INFO 12-26 07:32:28 [platform.py:536] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-26 07:32:28 [compilation.py:289] Enabled custom fusions: norm_quant, act_quant
+INFO 12-26 07:32:28 [core.py:103] Initializing a V1 LLM engine (v0.18.0) with config: model='/root/projects/p0_ttc/inputs/Qwen3-8B', speculative_config=None, tokenizer='/root/projects/p0_ttc/inputs/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=812, served_model_name=/root/projects/p0_ttc/inputs/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+[transformers] `Qwen2VLImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `Qwen2VLImageProcessor` instead.
+INFO 12-26 07:32:39 [parallel_state.py:1395] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://199.83.53.77:36033 backend=hccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-26 07:32:39 [parallel_state.py:1717] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-26 07:32:42 [cpu_binding.py:329] [cpu_bind_mode] mode=global_slice rank=0 visible_npus=[10]
+INFO 12-26 07:32:42 [cpu_binding.py:376] The CPU allocation plan is as follows:
+INFO 12-26 07:32:42 [cpu_binding.py:381] NPU10: main=[402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437]  acl=[438]  release=[[439]]
+INFO 12-26 07:32:43 [cpu_binding.py:392] The 'migratepages' command is not available, skipping memory binding.
+INFO 12-26 07:32:43 [model_runner_v1.py:2565] Starting to load model /root/projects/p0_ttc/inputs/Qwen3-8B...
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:01,  2.45it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:01<00:01,  1.91it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:01<00:01,  1.98it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:02<00:00,  1.92it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  2.45it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  2.23it/s]
+
+INFO 12-26 07:32:46 [default_loader.py:384] Loading weights took 2.29 seconds
+INFO 12-26 07:32:48 [model_runner_v1.py:2592] Loading model weights took 15.2859 GB
+INFO 12-26 07:32:53 [worker.py:357] Available KV cache memory: 32.02 GiB
+INFO 12-26 07:32:53 [kv_cache_utils.py:1316] GPU KV cache size: 233,088 tokens
+INFO 12-26 07:32:53 [kv_cache_utils.py:1321] Maximum concurrency for 9,216 tokens per request: 25.29x
+INFO 12-26 07:32:55 [core.py:281] init engine (profile, create kv cache, warmup model) took 7.43 seconds
+INFO 12-26 07:32:56 [llm.py:391] Supported tasks: ('generate',)
+2026-12-26T07:32:56 E1 {}
+INFO 12-26 07:32:56 [block_pool.py:472] Successfully reset prefix cache
+INFO 12-26 07:33:03 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:33:58 E2 warmup {}
+INFO 12-26 07:33:58 [block_pool.py:472] Successfully reset prefix cache
+WARNING 12-26 07:33:58 [input_processor.py:227] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+INFO 12-26 07:34:01 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:04 E2 {'i': 1, 'b': 128, 'k': 4, 'shared': False}
+INFO 12-26 07:34:04 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:09 E2 {'i': 2, 'b': 16, 'k': 1, 'shared': False}
+INFO 12-26 07:34:09 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:13 E2 {'i': 3, 'b': 16, 'k': 8, 'shared': False}
+INFO 12-26 07:34:13 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:16 E2 {'i': 4, 'b': 64, 'k': 4, 'shared': False}
+INFO 12-26 07:34:16 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:20 E2 {'i': 5, 'b': 64, 'k': 8, 'shared': False}
+INFO 12-26 07:34:20 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:24 E2 {'i': 6, 'b': 16, 'k': 1, 'shared': True}
+INFO 12-26 07:34:24 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:27 E2 {'i': 7, 'b': 64, 'k': 2, 'shared': True}
+INFO 12-26 07:34:27 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:32 E2 {'i': 8, 'b': 64, 'k': 0, 'shared': False}
+INFO 12-26 07:34:32 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:36 E2 {'i': 9, 'b': 128, 'k': 8, 'shared': False}
+INFO 12-26 07:34:36 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:43 E2 {'i': 10, 'b': 128, 'k': 2, 'shared': True}
+INFO 12-26 07:34:43 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:49 E2 {'i': 11, 'b': 32, 'k': 4, 'shared': False}
+INFO 12-26 07:34:49 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:54 E2 {'i': 12, 'b': 16, 'k': 8, 'shared': True}
+INFO 12-26 07:34:54 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:34:57 E2 {'i': 13, 'b': 64, 'k': 8, 'shared': True}
+INFO 12-26 07:34:57 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:01 E2 {'i': 14, 'b': 32, 'k': 2, 'shared': True}
+INFO 12-26 07:35:01 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:05 E2 {'i': 15, 'b': 32, 'k': 1, 'shared': False}
+INFO 12-26 07:35:05 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:09 E2 {'i': 16, 'b': 8, 'k': 1, 'shared': False}
+INFO 12-26 07:35:09 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:13 E2 {'i': 17, 'b': 128, 'k': 4, 'shared': True}
+INFO 12-26 07:35:13 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:19 E2 {'i': 18, 'b': 128, 'k': 8, 'shared': True}
+INFO 12-26 07:35:19 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:25 E2 {'i': 19, 'b': 8, 'k': 1, 'shared': True}
+INFO 12-26 07:35:25 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:29 E2 {'i': 20, 'b': 16, 'k': 2, 'shared': True}
+INFO 12-26 07:35:29 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:32 E2 {'i': 21, 'b': 128, 'k': 0, 'shared': False}
+INFO 12-26 07:35:32 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:38 E2 {'i': 22, 'b': 64, 'k': 1, 'shared': True}
+INFO 12-26 07:35:38 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:42 E2 {'i': 23, 'b': 8, 'k': 8, 'shared': False}
+INFO 12-26 07:35:42 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:45 E2 {'i': 24, 'b': 128, 'k': 2, 'shared': False}
+INFO 12-26 07:35:45 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:52 E2 {'i': 25, 'b': 32, 'k': 0, 'shared': False}
+INFO 12-26 07:35:52 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:35:56 E2 {'i': 26, 'b': 128, 'k': 1, 'shared': True}
+INFO 12-26 07:35:56 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:03 E2 {'i': 27, 'b': 64, 'k': 1, 'shared': False}
+INFO 12-26 07:36:03 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:07 E2 {'i': 28, 'b': 32, 'k': 4, 'shared': True}
+INFO 12-26 07:36:07 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:12 E2 {'i': 29, 'b': 8, 'k': 8, 'shared': True}
+INFO 12-26 07:36:12 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:14 E2 {'i': 30, 'b': 8, 'k': 4, 'shared': False}
+INFO 12-26 07:36:14 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:18 E2 {'i': 31, 'b': 16, 'k': 2, 'shared': False}
+INFO 12-26 07:36:18 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:21 E2 {'i': 32, 'b': 128, 'k': 1, 'shared': False}
+INFO 12-26 07:36:21 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:28 E2 {'i': 33, 'b': 16, 'k': 4, 'shared': False}
+INFO 12-26 07:36:28 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:31 E2 {'i': 34, 'b': 32, 'k': 8, 'shared': False}
+INFO 12-26 07:36:31 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:36 E2 {'i': 35, 'b': 64, 'k': 4, 'shared': True}
+INFO 12-26 07:36:36 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:40 E2 {'i': 36, 'b': 8, 'k': 0, 'shared': False}
+INFO 12-26 07:36:40 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:42 E2 {'i': 37, 'b': 8, 'k': 4, 'shared': True}
+INFO 12-26 07:36:42 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:46 E2 {'i': 38, 'b': 32, 'k': 2, 'shared': False}
+INFO 12-26 07:36:46 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:50 E2 {'i': 39, 'b': 8, 'k': 2, 'shared': True}
+INFO 12-26 07:36:50 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:53 E2 {'i': 40, 'b': 32, 'k': 8, 'shared': True}
+INFO 12-26 07:36:53 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:36:57 E2 {'i': 41, 'b': 16, 'k': 4, 'shared': True}
+INFO 12-26 07:36:57 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:37:01 E2 {'i': 42, 'b': 64, 'k': 2, 'shared': False}
+INFO 12-26 07:37:01 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:37:06 E2 {'i': 43, 'b': 16, 'k': 0, 'shared': False}
+INFO 12-26 07:37:06 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:37:09 E2 {'i': 44, 'b': 32, 'k': 1, 'shared': True}
+INFO 12-26 07:37:09 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:37:13 E2 {'i': 45, 'b': 8, 'k': 2, 'shared': False}
+INFO 12-26 07:37:13 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:37:16 E1 thinking {}
+INFO 12-26 07:37:16 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:38:38 E3 calib {'completed': 0, 'total': 25}
+INFO 12-26 07:38:38 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:40:40 E3 calib {'completed': 2, 'total': 25}
+INFO 12-26 07:40:40 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:41:32 E3 calib {'completed': 4, 'total': 25}
+INFO 12-26 07:41:32 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:43:11 E3 calib {'completed': 6, 'total': 25}
+INFO 12-26 07:43:11 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:44:12 E3 calib {'completed': 8, 'total': 25}
+INFO 12-26 07:44:12 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:46:20 E3 calib {'completed': 10, 'total': 25}
+INFO 12-26 07:46:20 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:48:12 E3 calib {'completed': 12, 'total': 25}
+INFO 12-26 07:48:12 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:49:26 E3 calib {'completed': 14, 'total': 25}
+INFO 12-26 07:49:26 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:49:56 E3 calib {'completed': 16, 'total': 25}
+INFO 12-26 07:49:56 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:50:46 E3 calib {'completed': 18, 'total': 25}
+INFO 12-26 07:50:46 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:51:11 E3 calib {'completed': 20, 'total': 25}
+INFO 12-26 07:51:11 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:52:27 E3 calib {'completed': 22, 'total': 25}
+INFO 12-26 07:52:27 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:52:53 E3 calib {'completed': 24, 'total': 25}
+INFO 12-26 07:52:53 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:54:58 E3 pilot {'completed': 0, 'total': 25}
+INFO 12-26 07:54:58 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:57:02 E3 pilot {'completed': 2, 'total': 25}
+INFO 12-26 07:57:02 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:57:30 E3 pilot {'completed': 4, 'total': 25}
+INFO 12-26 07:57:30 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T07:59:13 E3 pilot {'completed': 6, 'total': 25}
+INFO 12-26 07:59:13 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:00:37 E3 pilot {'completed': 8, 'total': 25}
+INFO 12-26 08:00:37 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:01:08 E3 pilot {'completed': 10, 'total': 25}
+INFO 12-26 08:01:08 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:02:59 E3 pilot {'completed': 12, 'total': 25}
+INFO 12-26 08:02:59 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:04:57 E3 pilot {'completed': 14, 'total': 25}
+INFO 12-26 08:04:57 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:05:40 E3 pilot {'completed': 16, 'total': 25}
+INFO 12-26 08:05:40 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:06:01 E3 pilot {'completed': 18, 'total': 25}
+INFO 12-26 08:06:01 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:07:41 E3 pilot {'completed': 20, 'total': 25}
+INFO 12-26 08:07:41 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:09:38 E3 pilot {'completed': 22, 'total': 25}
+INFO 12-26 08:09:38 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:11:33 E3 pilot {'completed': 24, 'total': 25}
+INFO 12-26 08:11:33 [block_pool.py:472] Successfully reset prefix cache
+2026-12-26T08:12:40 COMPLETE {}

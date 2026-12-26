@@ -1,0 +1,7 @@
+runs/pilot1.sha256 11
+runs/p0b/frozen.sha256 14
+runs/p0b/analysis.sha256 5
+runs/p0b/extra.sha256 2
+PASS: 624 cost cells, 320 paired short injections; board holdouts reproduced
+PASS: train IDs, text and token replay 2048 partial UTF-8 suffixes 0 {'length': 371, 'stop': 1677}
+PASS: prefix plurality, oracle, outcomes, token accounting for 8 policies x 2 budgets x 2 regimes

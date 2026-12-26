@@ -1,0 +1,52 @@
+followup/__init__.py: OK
+followup/design.py: OK
+followup/run.py: OK
+followup/PLAN.md: OK
+followup/start.sh: OK
+engine.py: OK
+env.sh: OK
+guard.py: OK
+prepare.py: OK
+inputs/model.sha256: OK
+runs/p0b/hard.json: OK
+runs/p0b/calib.json: OK
+runs/p0b/answers.json: OK
+runs/p0b/schedule.json: OK
+followup/METHOD.md: OK
+followup/allocate.py: OK
+followup/cost.py: OK
+followup/check.py: OK
+followup/replay.py: OK
+followup/TOKEN.md: OK
+followup/token_replay.py: OK
+budget, tie, observation visibility and retry tests passed
+checked complete blocks 104
+{'stronger': 'action', 'mae_reduction_pct': -2.11259171718039, 'wins': 1, 'passes': False}
+hard-replay 2 255 195 repair {'uniform': (175, 546119), 'random': (176, 530246), 'margin': (182, 703173), 'repair': (183, 700959), 'length_margin': (182, 720810), 'retry_stop': (183, 675345), 'calibrated': (182, 718161), 'calibrated_token': (183, 702517)}
+vs uniform {'w': 8, 'l': 1, 't': 246, 'net_pp': 2.7450980392156863, 'ci_pp': [0.7843137254901961, 5.098039215686274], 'exact_p': 0.0390625} perm {'uniform': 170.875, 'random': 170.5, 'margin': 177.875, 'repair': 176.84375, 'length_margin': 178.28125, 'retry_stop': 176.84375, 'calibrated': 178.125, 'calibrated_token': 177.46875, 'oracle': 197.25}
+hard-replay 4 255 195 margin {'uniform': (186, 1094311), 'random': (187, 1081858), 'margin': (192, 1347097), 'repair': (187, 1169125), 'length_margin': (192, 1387294), 'retry_stop': (183, 675345), 'calibrated': (192, 1377008), 'calibrated_token': (191, 1232313)}
+vs uniform {'w': 7, 'l': 1, 't': 247, 'net_pp': 2.3529411764705883, 'ci_pp': [0.39215686274509803, 4.705882352941177], 'exact_p': 0.0703125} perm {'uniform': 183.34375, 'random': 182.78125, 'margin': 194.125, 'repair': 184.5, 'length_margin': 193.9375, 'retry_stop': 176.84375, 'calibrated': 192.09375, 'calibrated_token': 190.625, 'oracle': 197.25}
+dual-replay 2 256 196 margin {'uniform': (176, 546872), 'random': (176, 542763), 'margin': (184, 701176), 'repair': (184, 699459), 'length_margin': (183, 723240), 'retry_stop': (184, 675727), 'calibrated': (184, 717345), 'calibrated_token': (184, 703491)}
+vs uniform {'w': 8, 'l': 0, 't': 248, 'net_pp': 3.125, 'ci_pp': [1.171875, 5.46875], 'exact_p': 0.0078125} perm None
+dual-replay 4 256 196 margin {'uniform': (187, 1095890), 'random': (186, 1096072), 'margin': (193, 1345571), 'repair': (188, 1170702), 'length_margin': (193, 1391234), 'retry_stop': (184, 675727), 'calibrated': (193, 1376982), 'calibrated_token': (192, 1235654)}
+vs uniform {'w': 7, 'l': 1, 't': 248, 'net_pp': 2.34375, 'ci_pp': [0.390625, 4.6875], 'exact_p': 0.0703125} perm None
+strict-replay 2 255 195 repair {'uniform': (175, 546119), 'random': (176, 530246), 'margin': (181, 711161), 'repair': (183, 710061), 'length_margin': (182, 722880), 'retry_stop': (183, 700359), 'calibrated': (182, 718222), 'calibrated_token': (182, 712914)}
+vs uniform {'w': 8, 'l': 1, 't': 246, 'net_pp': 2.7450980392156863, 'ci_pp': [0.7843137254901961, 5.098039215686274], 'exact_p': 0.0390625} perm None
+strict-replay 4 255 195 margin {'uniform': (186, 1094311), 'random': (187, 1081858), 'margin': (192, 1347606), 'repair': (187, 1176979), 'length_margin': (192, 1386841), 'retry_stop': (183, 700359), 'calibrated': (192, 1379035), 'calibrated_token': (191, 1234098)}
+vs uniform {'w': 7, 'l': 1, 't': 247, 'net_pp': 2.3529411764705883, 'ci_pp': [0.39215686274509803, 4.705882352941177], 'exact_p': 0.0703125} perm None
+hard 2 546119 {'uniform': (175, 510, 546119), 'random': (176, 523, 546119), 'margin': (182, 409, 546119), 'repair': (182, 409, 546119), 'length_margin': (177, 396, 546119), 'retry_stop': (182, 409, 546119), 'calibrated': (182, 407, 546119), 'calibrated_token': (182, 411, 546119)}
+{'uniform': 170.875, 'random': 170.375, 'margin': 175.53125, 'repair': 175.53125, 'length_margin': 173.65625, 'retry_stop': 175.53125, 'calibrated': 175.5, 'calibrated_token': 175.625}
+hard 4 1094311 {'uniform': (186, 1020, 1094311), 'random': (186, 1033, 1094311), 'margin': (189, 849, 1094311), 'repair': (187, 937, 1094311), 'length_margin': (188, 733, 1094311), 'retry_stop': (183, 483, 675345), 'calibrated': (190, 849, 1094311), 'calibrated_token': (190, 850, 1094311)}
+{'uniform': 183.34375, 'random': 182.78125, 'margin': 190.65625, 'repair': 183.25, 'length_margin': 185.5625, 'retry_stop': 176.84375, 'calibrated': 187.3125, 'calibrated_token': 187.1875}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/projects/p0_ttc/followup/diagnose.py", line 79, in <module>
+    if __name__=='__main__':dump(ROOT/'secondary.json',secondary())
+                                                       ^^^^^^^^^^^
+  File "/root/projects/p0_ttc/followup/diagnose.py", line 71, in secondary
+    start=time.strptime((ROOT/f'die{d}.log').read_text().split(' loading {')[0].splitlines()[-1],'%Y-%m-%dT%H:%M:%S')
+          ^^^^
+NameError: name 'time' is not defined. Did you mean: 'times'?
+
+Recovery: imported time in followup/diagnose.py and resumed CPU reporting from the existing complete replay outputs. No new generation or scoring rule changes. The independent audit passed. See verify.log and REPORT.md.

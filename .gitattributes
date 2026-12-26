@@ -1,0 +1,4 @@
+# Preserve the original bytes of the archived run evidence, including on Windows.
+* -text
+*.png binary
+*.parquet binary

@@ -1,0 +1,9 @@
+/.runtime/
+/inputs/Qwen3-8B/*.safetensors
+*.part
+*.pid
+*.lock
+__pycache__/
+*.py[cod]
+.env
+.venv/
