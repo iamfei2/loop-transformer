@@ -1,0 +1,25 @@
+PASS input IDs, train provenance, text/near duplicates and source balance
+PASS raw token reconstruction, first closure, queue admission, stopping, time, charge {'eligible': 387, 'cells': 152, 'charged': 2996480, 'requests': 10386}
+PASS accounting, scores, paired outcomes, Holm correction and hardware
+{'correct': 668, 'n': 1536, 'capped': 407, 'tokens': 1989497, 'parsed': 1054} eligible 387
+short 60 356 60 9959 0
+direct-16 25 62 24 112993 0
+fifo-16 69 352 69 61053 0
+repeat-16 67 354 64 60513 0
+tail-16 71 355 70 101397 0
+random-16 62 352 62 60003 0
+live-16 66 355 62 59122 0
+direct-32 46 116 45 212080 0
+fifo-32 78 358 75 127309 0
+repeat-32 76 355 76 121435 0
+tail-32 85 359 85 201783 0
+random-32 75 357 75 120326 0
+live-32 75 359 75 117676 0
+direct-64 58 172 58 363550 0
+fifo-64 86 357 86 258964 0
+repeat-64 81 357 81 228220 0
+tail-64 96 366 95 353184 0
+random-64 84 359 84 229426 0
+live-64 82 358 81 197487 0
+primary {'n': 387, 'wins': 10, 'ties': 362, 'losses': 15, 'net': -5, 'delta_pp': -1.2919896640826873, 'ci_pp': [-3.875968992248062, 1.2919896640826873], 'p': 0.42435622215270996, 'die': [-1, 1, 3, -1, -1, -1, -2, -3], 'signflip': 0.4609375, 'win_ids': ['0/100353', '0/135073', '0/12786', '2/125675', '0/106618', '0/109766', '0/98961', '0/9428', '2/128327', '2/119030'], 'loss_ids': ['2/133137', '2/113048', '0/140520', '0/21378', '2/127831', '0/21928', '0/81215', '0/180289', '0/162639', '2/109540', '2/129296', '2/112646', '0/99989', '2/118712', '0/171243'], 'passed': False}
+hardware {'initial': {'die_hours': 0.6378040296501584, 'seconds': 290.12362122535706, 'core': 71.56521739130434, 'peak_mib': 52414, 'peak_temp': 62}, 'smoke127': {'die_hours': 0.07691219369570414, 'seconds': 38.69706869125366, 'core': None, 'peak_mib': None, 'peak_temp': None}, 'queue': {'die_hours': 1.831286412609948, 'seconds': 859.105503320694, 'core': 89.64817150063051, 'peak_mib': 52396, 'peak_temp': 72}}

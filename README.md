@@ -2,8 +2,9 @@
 
 ## TTC 推理预算分配
 
-仓库保存了在 Ascend 910C 上运行的 P0 至 P0-D2 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D 与 P0-D2 使用 NuminaMath 1.5 训练划分。
+仓库保存了在 Ascend 910C 上运行的 P0 至 P0-E 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D、P0-D2 与 P0-E 使用 NuminaMath 1.5 训练划分。
 
+- [P0-E 多期限与队列补位](runs/p0e/REPORT.md) · [冻结设计](p0e/PLAN.md) · [实测曲线](runs/p0e/deadlines.png) · [逐题结果](runs/p0e/scored.json) · [验证方法](p0e/README.md)
 - [P0-D2 独立复核](runs/p0d2/REPORT.md) · [冻结协议](p0d/CLEAN.md) · [实卡结果图](runs/p0d2/replication.png) · [配对统计](runs/p0d2/summary.json) · [多问敏感性](runs/p0d2/multipart.json)
 - [P0-D 限时补救](runs/p0d/REPORT.md) · [四种动作与冷热缓存](p0d/PLAN.md) · [核验说明](p0d/README.md) · [联合校验清单](runs/p0d/SHA256SUMS)
 - [P0-C2 留出复核](runs/p0c2/REPORT.md) · [预定比较](p0c/CONFIRM.md) · [逐题结果](runs/p0c2/scored.json) · [敏感性分析](runs/p0c2/sensitivity.json)
@@ -13,7 +14,9 @@
 - [P0 采样结果](runs/pilot1/pilot_summary.json) · [P0 硬件计时](runs/pilot1/costs.json) · [P0-B 原始分片](runs/p0b)
 - [设备与复核说明](followup/README.md) · [校验清单](runs/p0b/SHA256SUMS) · [进度快照](PROGRESS.md)
 
-**最新结果** · 在 [P0-D2](runs/p0d2/REPORT.md) 的 768 道新题中，201 题在首轮触顶且没有可解析的整数。热缓存下每批追加 64 秒，直接续写答对 29 道，预留 6 秒回断点收尾答对 45 道，全体从 325 增至 341 题，配对 17 胜 1 负。末尾收尾答对 48 道，与回断点差异不显著。独胜来自补出缺失的终答。首轮和预热单独计时。开发批次 P0-D 存在题面附带答案，单列为探索结果。
+**最新结果** · [P0-E](runs/p0e/REPORT.md) 在 1,536 道新题中有 387 题触发限时补救。64 秒下，24 个续写名额时入队筛重复比 FIFO 少答对 5 题，10 胜 15 负，p = 0.424。全并发续写并预留 3.5 秒收尾在 16、32、64 秒下分别答对 71、85、96 题，直接续写为 25、46、58 题。时间窗口从热缓存开始，单模型单次运行。
+
+在 [P0-D2](runs/p0d2/REPORT.md) 的 768 道新题中，201 题在首轮触顶且没有可解析的整数。热缓存下每批追加 64 秒，直接续写答对 29 道，预留 6 秒回断点收尾答对 45 道，全体从 325 增至 341 题，配对 17 胜 1 负。末尾收尾答对 48 道，与回断点差异不显著。独胜来自补出缺失的终答。首轮和预热单独计时。开发批次 P0-D 存在题面附带答案，单列为探索结果。
 
 P0-C2 留出 326 道新题，冻结整数判分下，先留短候选再续写比直接续写多答对 7 题，201 → 208。放宽答案格式、重新判定触发后为 214 → 219，双侧精确 p = 0.0625。结论受判分器影响，目前没有墙钟提速证据。[查看逐题复判](runs/p0c2/REPORT.md)
 
@@ -30,9 +33,11 @@ python -B -m p0c.verify --deep
 python -B -m p0d.verify
 python -B -m p0d.check_clean
 python -B -m unittest p0d.test_audit
+python -B -m p0e.summary
+python -B -m unittest p0e.test_stream p0e.test_audit
 ~~~
 
-第二条核验命令会重新拟合旧校准集的价值表，复算所有重排，检查 P0-C 与 P0-C2 的题面、原始 token、采样前缀、额度和配对统计。P0-D 与 P0-D2 核验从原始请求重建限时判分，验证缓存、取消、前缀、费用及配对统计。最后一条对内存副本做异常检测。默认只读，不会运行引擎。
+第二条核验命令会重新拟合旧校准集的价值表，复算所有重排，检查 P0-C 与 P0-C2 的题面、原始 token、采样前缀、额度和配对统计。P0-D 与 P0-D2 核验从原始请求重建限时判分，验证缓存、取消、前缀、费用及配对统计。P0-E 额外检查连续补位、重复筛选、首个答案框闭合和短答计费。单测使用模拟流和归档内存副本。默认只读，不会运行引擎。
 
 ### 恢复模型
 

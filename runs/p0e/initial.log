@@ -1,0 +1,33 @@
+p0e/PLAN.md: OK
+p0e/__init__.py: OK
+p0e/core.py: OK
+p0e/prepare.py: OK
+p0e/initial.py: OK
+p0e/start.sh: OK
+p0e/watch.py: OK
+runs/p0e/manifest.json: OK
+runs/p0e/questions.json: OK
+runs/p0e/answers.json: OK
+runs/p0d/SHA256SUMS: OK
+engine.py: OK
+env.sh: OK
+guard.py: OK
+inputs/model.sha256: OK
+p0d/worker.py: OK
+p0d/common.py: OK
+p0c/core.py: OK
+p0c/format_check.py: OK
+followup/verify.py: OK
+PASS queue constants, repetition window and balanced closure
+2026-12-26T15:28:23 8 4 0 OK ('0', '3133')
+2026-12-26T15:28:23 9 4 1 OK ('0', '2884')
+2026-12-26T15:28:23 10 5 0 OK ('0', '3118')
+2026-12-26T15:28:23 11 5 1 OK ('0', '2895')
+2026-12-26T15:28:23 12 6 0 OK ('0', '3132')
+2026-12-26T15:28:23 13 6 1 OK ('0', '2881')
+2026-12-26T15:28:23 14 7 0 OK ('0', '3118')
+2026-12-26T15:28:23 15 7 1 OK ('0', '2893')
+Sat Dec 26 15:28:23 UTC 2026
+workers: 901582 901586 901591 901597 901602 901610 901616 901624
+Sat Dec 26 15:33:36 UTC 2026
+exit=0

@@ -1,0 +1,72 @@
+p0e/PLAN.md: OK
+p0e/__init__.py: OK
+p0e/core.py: OK
+p0e/prepare.py: OK
+p0e/initial.py: OK
+p0e/start.sh: OK
+p0e/watch.py: OK
+runs/p0e/manifest.json: OK
+runs/p0e/questions.json: OK
+runs/p0e/answers.json: OK
+runs/p0d/SHA256SUMS: OK
+engine.py: OK
+env.sh: OK
+guard.py: OK
+inputs/model.sha256: OK
+p0d/worker.py: OK
+p0d/common.py: OK
+p0c/core.py: OK
+p0c/format_check.py: OK
+followup/verify.py: OK
+PASS queue constants, repetition window and balanced closure
+p0e/worker.py: OK
+p0e/check_initial.py: OK
+p0e/verify.py: OK
+p0e/test_stream.py: OK
+runs/p0e/initial.sha256: OK
+runs/p0e/8/initial0.json: OK
+runs/p0e/8/initial1.json: OK
+runs/p0e/8/initial-smoke.json: OK
+runs/p0e/8/initial-ready.json: OK
+runs/p0e/9/initial0.json: OK
+runs/p0e/9/initial1.json: OK
+runs/p0e/9/initial-smoke.json: OK
+runs/p0e/9/initial-ready.json: OK
+runs/p0e/10/initial0.json: OK
+runs/p0e/10/initial1.json: OK
+runs/p0e/10/initial-smoke.json: OK
+runs/p0e/10/initial-ready.json: OK
+runs/p0e/11/initial0.json: OK
+runs/p0e/11/initial1.json: OK
+runs/p0e/11/initial-smoke.json: OK
+runs/p0e/11/initial-ready.json: OK
+runs/p0e/12/initial0.json: OK
+runs/p0e/12/initial1.json: OK
+runs/p0e/12/initial-smoke.json: OK
+runs/p0e/12/initial-ready.json: OK
+runs/p0e/13/initial0.json: OK
+runs/p0e/13/initial1.json: OK
+runs/p0e/13/initial-smoke.json: OK
+runs/p0e/13/initial-ready.json: OK
+runs/p0e/14/initial0.json: OK
+runs/p0e/14/initial1.json: OK
+runs/p0e/14/initial-smoke.json: OK
+runs/p0e/14/initial-ready.json: OK
+runs/p0e/15/initial0.json: OK
+runs/p0e/15/initial1.json: OK
+runs/p0e/15/initial-smoke.json: OK
+runs/p0e/15/initial-ready.json: OK
+PASS input IDs, train provenance, text/near duplicates and source balance
+PASS 1536 initial token sequences, prompts, seeds and independent parser. Eligible [38, 58, 47, 51, 58, 50, 45, 40] 387
+2026-12-26T15:33:52 8 4 0 OK ('0', '3134')
+2026-12-26T15:33:52 9 4 1 OK ('0', '2884')
+2026-12-26T15:33:52 10 5 0 OK ('0', '3118')
+2026-12-26T15:33:52 11 5 1 OK ('0', '2895')
+2026-12-26T15:33:52 12 6 0 OK ('0', '3132')
+2026-12-26T15:33:52 13 6 1 OK ('0', '2881')
+2026-12-26T15:33:52 14 7 0 OK ('0', '3118')
+2026-12-26T15:33:52 15 7 1 OK ('0', '2893')
+Sat Dec 26 15:33:52 UTC 2026
+workers: 906773 906777 906782 906787 906794 906800 906807 906814
+Sat Dec 26 15:34:51 UTC 2026
+exit=1
