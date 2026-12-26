@@ -86,10 +86,12 @@ class Service:
         return dict(rows=rows,steps=ticks,busy=busy,begin=begin,until=until,slots=slots,cut=cut,end=now())
     def smoke(self):
         # Synthetic prompts exercise clipping, independent readmission and abort on actual hardware.
-        p=list(self.tok.encode('Calculate 19 + 23. '*14,add_special_tokens=False))
+        p=list(self.tok.encode('Calculate 19 + 23. '*32,add_special_tokens=False))
         self.warm([p])
         a=self.stream('checkshort',[('a',p+self.cue,16,101)],clock(),12,1,'short',{})
-        assert a['rows']['a']['finish']=='closed' and a['rows']['a']['cached']>0
+        print('smoke',len(p),a['rows']['a'],flush=True)
+        assert a['rows']['a']['finish']=='closed'
+        assert a['rows']['a']['cached']>0
         b=self.stream('checkfill',[(str(i),p,3,101+i) for i in range(3)],clock(),12,1,'fifo',{})
         assert len(b['rows'])==3 and b['rows']['1']['enter']>=b['rows']['0']['exit']
         self.reset()
