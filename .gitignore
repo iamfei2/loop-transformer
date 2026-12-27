@@ -18,3 +18,11 @@ __pycache__/
 /runs/p0f/preflight-*.sha
 /runs/p0f/STATUS.md
 /runs/p0f/PAUSE
+
+# P0-G live telemetry, original prompts and model traces stay on this host.
+/runs/p0g/dev/
+/runs/p0g/official/
+/runs/p0g/die*.json
+/runs/p0g/devices.jsonl
+/runs/p0g/PAUSE
+/runs/p0g/STATUS.md
