@@ -26,3 +26,9 @@ __pycache__/
 /runs/p0g/devices.jsonl
 /runs/p0g/PAUSE
 /runs/p0g/STATUS.md
+/inputs/DeepSeek-R1-Distill-Llama-8B/
+/runs/p1/raw/
+/runs/p1/PAUSE
+/runs/p1/STATUS.md
+/runs/p1/die*.json
+/runs/p1/devices.jsonl
