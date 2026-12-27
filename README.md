@@ -4,6 +4,7 @@
 
 仓库保存了在 Ascend 910C 上运行的 P0 至 P0-G 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D 至 P0-F 使用 NuminaMath 1.5 训练划分。
 
+- [P2 多次刷新与调优单次、双次对照](p2/PLAN.md) · [P1 事件回放](runs/p2/replay.json) · [题单和阶段归档](runs/p2/)
 - [P1 端到端、长窗口与跨模型复核](p1/PLAN.md) · [截止分布与数学等价敏感性](p1/README.md) · [归档](runs/p1/)
 - [P0-G Thinking 与官方题集](p0g/PLAN.md) · [运行与复核](p0g/README.md) · [本轮归档](runs/p0g/)
 - [P0-F 未知截止与在线刷新](p0f/PLAN.md) · [进度与复核方法](p0f/README.md) · [题单及阶段归档](runs/p0f/)

@@ -32,3 +32,10 @@ __pycache__/
 /runs/p1/STATUS.md
 /runs/p1/die*.json
 /runs/p1/devices.jsonl
+
+# P2 original traces, prompts, answer keys, runtime status
+/runs/p2/raw/
+/runs/p2/die*.json
+/runs/p2/STATUS.md
+/runs/p2/devices.jsonl
+/runs/p2/PAUSE
