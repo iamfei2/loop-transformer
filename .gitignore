@@ -39,3 +39,10 @@ __pycache__/
 /runs/p2/STATUS.md
 /runs/p2/devices.jsonl
 /runs/p2/PAUSE
+
+# P2-B2 machine-local state
+/runs/p2b2/raw/
+/runs/p2b2/die*.json
+/runs/p2b2/STATUS.md
+/runs/p2b2/PAUSE
+/runs/p2b2/devices.jsonl
