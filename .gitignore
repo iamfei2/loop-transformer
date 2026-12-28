@@ -46,3 +46,10 @@ __pycache__/
 /runs/p2b2/STATUS.md
 /runs/p2b2/PAUSE
 /runs/p2b2/devices.jsonl
+
+# P2-B3 local candidates and live queue
+/runs/p2b3/raw/
+/runs/p2b3/die*.json
+/runs/p2b3/STATUS.md
+/runs/p2b3/PAUSE
+/runs/p2b3/devices.jsonl
