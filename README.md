@@ -4,6 +4,7 @@
 
 仓库保存了在 Ascend 910C 上运行的 P0 至 P0-G 实验，包括代码、题单、生成文本、token ID、硬件计时与只读核验脚本。P0 至 P0-C2 使用 MATH 训练划分，P0-D 至 P0-F 使用 NuminaMath 1.5 训练划分。
 
+- [P2-B4 同流归因、历史答案重排与非整数题](p2b4/PLAN.md) · [B3 交叉复算](runs/p2b4/b3-effects.json) · [校准与确认归档](runs/p2b4/)
 - [P2-B3 候选答案选择与保护](p2b3/PLAN.md) · [历史开发回放](runs/p2b3/development.json) · [题单和阶段归档](runs/p2b3/)
 - [P2-B2 思考结束后的快照对照](p2b2/PLAN.md) · [学习型策略离线筛选](runs/p2b2/offline.md) · [阶段归档](runs/p2b2/)
 - [P2 多次刷新与调优单次、双次对照](p2/PLAN.md) · [P1 事件回放](runs/p2/replay.json) · [题单和阶段归档](runs/p2/)
