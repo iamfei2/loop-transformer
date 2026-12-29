@@ -53,3 +53,10 @@ __pycache__/
 /runs/p2b3/STATUS.md
 /runs/p2b3/PAUSE
 /runs/p2b3/devices.jsonl
+
+# P2-B4 traces, local telemetry and restart state
+/runs/p2b4/raw/
+/runs/p2b4/die*.json
+/runs/p2b4/STATUS.md
+/runs/p2b4/PAUSE
+/runs/p2b4/devices.jsonl
