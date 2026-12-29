@@ -1,4 +1,4 @@
-import copy,unittest,random
+import copy,unittest
 from unittest.mock import patch
 from types import SimpleNamespace as NS
 from p2b2.test import Service
@@ -6,8 +6,7 @@ from p2b4.core import *
 from p2b4.stream import run_arm
 from p2b4.check import validate
 from p2b4.numeric import number
-from p2b4.ranker import candidate,Decision,JOINT,lists
-from p2b4.review import Replay
+from p2b4.ranker import JOINT
 from p2b4.tree import fit
 from p2b4.effects import area,contrasts,decomposition
 
@@ -107,6 +106,29 @@ class Basic(unittest.TestCase):
         v=contrasts(r)
         self.assertAlmostEqual(v['policy']['by_batch']['ci95'][0],25)
         with self.assertRaises(AssertionError):contrasts(r[:-1])
+    def test_unequal_block_sizes(self):
+        import numpy as np
+        from p2b4.effects import intervals
+        rng=np.random.default_rng(444)
+        a=rng.normal(0,3,(80,4));w=rng.integers(1,25,80)
+        observed=intervals(a,w)
+        rng=np.random.default_rng(735428)
+        direct=[]
+        for _ in range(100):
+            ix=rng.integers(len(a),size=(100,len(a)))
+            direct.append((a*w[:,None])[ix].sum(1)/w[ix].sum(1)[:,None])
+        ref=np.percentile(np.concatenate(direct),[2.5,97.5,1.25,98.75,.625,99.375],axis=0)
+        self.assertLess(abs(ref-observed).max(),1.e-9)
+
+    def test_scalar_forms(self):
+        from p2b4.audit import parse_check
+        from fractions import Fraction
+        for i in range(-100,101):
+            for j in range(1,21):
+                expected=str(Fraction(i,j))
+                for t in (f'{i}/{j}',r'\tfrac{'+str(i)+'}{'+str(j)+'}',r'\(\frac{'+str(i)+'}{'+str(j)+r'}\)'):
+                    self.assertEqual(parse_check(t),expected)
+
     def test_train(self):
         m=fit([([[0.],[1.]],1,1.)]*120,trees=5)
         from p2b4.review import output
@@ -194,5 +216,12 @@ class Release(unittest.TestCase):
             doc=get(root/'confirm.json')
             self.assertEqual(doc['models']['r1']['batches'],192)
             self.assertEqual(doc['models']['e2e']['results']['panels']['frac']['runs'],288)
+            from p2b4.recount import read,recount
+            refs=get(root/'manifest.json')['splits']['confirm']['order']
+            for s in MODELS:
+                raw=read(root/f'confirm-{s}.json.gz')
+                self.assertEqual(recount(s,raw,doc['models'][s],refs),192)
+                raw['packs'][0]['rows'][0]['arms']['grid']['events'][0]['d'][0]=30
+                with self.assertRaises(ValueError):recount(s,raw,doc['models'][s],refs)
             (root/'confirm.md').write_text('damaged')
             with self.assertRaises(AssertionError):report.verify()
